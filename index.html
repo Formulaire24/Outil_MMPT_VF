@@ -226,15 +226,35 @@ body{font-family:var(--font)}
 .result-n{font-size:clamp(15px,2vh,18px);white-space:nowrap}
 #voteResults .empty-state{margin-top:12px;padding:24px;font-size:15px}
 .presenter-nav{order:2}
-..mods{order:3}
-body:not(.workshop-started) #presenterNav,body:not(.workshop-started) #mods,body:not(.workshop-started) #reset{display:none!important}
+.mods{order:3}
+body:not(.workshop-started) #presenterNav,body:not(.workshop-started) #mods{display:none!important}
 body.workshop-started .collab{grid-template-columns:1fr}
 body.workshop-started #joinCard{display:none!important}
-body.workshop-started #voteCard{width:100%;min-height:360px;padding:clamp(22px,3vw,38px)}
+body.workshop-started #voteCard{width:100%;min-height:420px;padding:clamp(22px,3vw,38px)}
 body.workshop-started .presenter-nav{order:2}
-body.workshop-started .body.workshop-started .mods{order:3}
+body.workshop-started .mods{order:3}
 @media(max-width:850px){.collab{grid-template-columns:1fr}}
 @media(max-width:560px){.result-row{grid-template-columns:minmax(90px,.9fr) minmax(50px,1fr) 62px;gap:8px}.result-track{height:13px}#voteCard{min-height:280px}}
+
+/* Résultat financier prioritaire et dépouillement lisible */
+.funded-strip{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:0 0 clamp(18px,2.5vh,28px);margin-bottom:clamp(18px,2.5vh,28px);border-bottom:1px solid var(--bd2)}
+.funded-main{min-width:0}
+.funded-main .eyebrow{font-size:clamp(12px,1.5vh,14px);margin-bottom:8px}
+.funded-number{font-size:clamp(76px,14vw,156px);line-height:.88;font-weight:900;letter-spacing:-.065em;color:var(--acS);font-variant-numeric:tabular-nums}
+.connected-mini{display:inline-flex;align-items:center;gap:7px;flex:none;padding:7px 11px;border:1px solid var(--bd);border-radius:999px;background:color-mix(in srgb,var(--card) 90%,transparent);color:var(--mut);font-size:12px;font-weight:650}
+.connected-mini #peopleCount{min-width:0;padding:0;background:transparent;border-radius:0;color:var(--tx);font-size:13px;font-weight:850;font-variant-numeric:tabular-nums}
+.connected-dot{width:7px;height:7px;border-radius:50%;background:#26965c;display:inline-block}
+#voteCard .collab-head{margin-bottom:14px}
+#voteCard .collab-head h2{font-size:clamp(20px,2.6vh,28px)}
+.vote-results h3{font-size:clamp(18px,2.5vh,24px);margin:0 0 8px}
+.vote-question{font-size:clamp(16px,2.1vh,21px);font-weight:650;color:var(--tx);margin:0 0 15px;max-width:1150px}
+.vote-summary{font-size:14px;padding:8px 13px;margin-bottom:15px}
+.result-row{grid-template-columns:minmax(145px,.8fr) minmax(130px,2fr) minmax(90px,.45fr);gap:16px;margin:19px 0;font-size:clamp(15px,1.9vh,18px)}
+.result-track{height:24px}
+.result-fill{border-radius:99px;box-shadow:inset 0 0 0 1px rgba(0,0,0,.06)}
+.result-n{font-size:clamp(16px,2vh,20px);font-weight:900}
+#voteResults .empty-state{margin-top:18px;padding:clamp(20px,3vw,30px);font-size:clamp(14px,1.8vh,17px)}
+@media(max-width:650px){.funded-strip{align-items:flex-start}.funded-number{font-size:clamp(72px,22vw,112px)}.connected-mini{font-size:11px;gap:5px;padding:6px 8px}.result-row{grid-template-columns:minmax(100px,.9fr) minmax(55px,1fr) 68px;gap:8px}.result-track{height:15px}}
 
 </style>
 </head>
@@ -246,7 +266,6 @@ body.workshop-started .body.workshop-started .mods{order:3}
     <div><b>Chèques Verts · atelier de co-construction</b><small>Financement MMPT · CCAS de Nanterre</small></div>
   </div>
   <div class="top-k">
-    <button class="tbtn" id="reset" type="button">↺ Modalités de base</button>
     <button class="tbtn" id="theme" aria-label="Changer de thème">Auto</button>
   </div>
 </div></div>
@@ -268,8 +287,12 @@ body.workshop-started .body.workshop-started .mods{order:3}
       <p class="network-note">À utiliser depuis une adresse HTTPS. PeerJS établit la connexion entre les appareils ; une connexion Internet est nécessaire.</p>
     </div>
     <div class="card collab-card" id="voteCard">
-      <div class="collab-head"><div><p class="eyebrow">Participation en direct</p><h2>Participants connectés</h2><p>Les résultats du vote s'afficheront ici en direct.</p></div><span class="live-count" id="peopleCount">0</span></div>
-      <div class="vote-results" id="voteResults"><h3>Résultats des votes</h3><div class="empty-state">En attente du lancement de l'atelier.</div></div>
+      <div class="funded-strip" id="fundedHero" hidden>
+        <div class="funded-main"><p class="eyebrow">Participants financés</p><div class="funded-number" id="fundedCount">—</div></div>
+        <div class="connected-mini" aria-live="polite"><span class="connected-dot"></span><span id="peopleCount">0</span><span>connectés</span></div>
+      </div>
+      <div class="collab-head"><div><p class="eyebrow">Participation en direct</p><h2>Résultats des votes</h2><p>Les réponses des participants apparaissent ici en temps réel.</p></div></div>
+      <div class="vote-results" id="voteResults"><div class="empty-state">En attente du lancement de l'atelier.</div></div>
     </div>
   </section>
 <section class="card presenter-nav" id="presenterNav" aria-label="Navigation présentateur" hidden>
@@ -358,7 +381,8 @@ body.workshop-started .body.workshop-started .mods{order:3}
 (function(){
 'use strict';
 const $=id=>document.getElementById(id),
- D=x=>x.toFixed(2).replace('.',',').replace(',00','')+' €';
+ D=x=>x.toFixed(2).replace('.',',').replace(',00','')+' €',
+ N=x=>Math.round(x).toLocaleString('fr-FR');
  const joinId=new URLSearchParams(location.search).get('join');
  if(joinId){document.body.classList.add('participant-mode');initParticipant(joinId);return;}
 /* ==================================================================
@@ -478,6 +502,7 @@ function setMsg(text){
 let LAST=null;
 function run(){
  const q=cvc(S);S.n=q.n;LAST=q;
+ $('fundedCount').textContent=N(q.n);
  // Chaque option : effet sur le nombre de participants (calcul identique à l'outil d'origine)
  IL.forEach(([,key])=>{
   pills[key].forEach(p=>{
@@ -510,13 +535,7 @@ function choose(key,o){
  else t=META[key].act(o)+' : le nombre de participants ne change pas.';
  setMsg(t);
 }
-/* Boutons globaux */
-$('reset').onclick=()=>{
- S.bon=.5;S.dur=6;S.par=0;S.mon=0;S.pla=Infinity;
- run();
- setExpanded(null);
- setMsg('Réglages de départ rétablis.');
-};
+/* Thème */
 const TH=['','light','dark'],TN=['Auto','Clair','Sombre'];let ti=0;
 $('theme').onclick=()=>{ti=(ti+1)%3;document.documentElement.setAttribute('data-theme',TH[ti]);$('theme').textContent=TN[ti]};
 /* Démarrage */
@@ -579,18 +598,17 @@ function renderParticipants(){
  const rows=Array.from(remoteParticipants.values());
  count.textContent=String(rows.length);
  results.innerHTML='';
- const h=document.createElement('h3');h.textContent='Résultats des votes';results.appendChild(h);
- if(!activePoll){const empty=document.createElement('div');empty.className='empty-state';empty.textContent=workshopStarted?'Choisissez une modalité pour ouvrir le prochain vote.':'En attente du lancement de l’atelier.';results.appendChild(empty);return;}
+ if(!activePoll){const empty=document.createElement('div');empty.className='empty-state';empty.textContent=workshopStarted?'Utilisez Suivant pour ouvrir la prochaine question.':'En attente du lancement de l’atelier.';results.appendChild(empty);return;}
  const question=document.createElement('p');question.className='vote-question';question.textContent=activePoll.question;results.appendChild(question);
  const total=rows.filter(p=>p.answer!==null).length;
- const summary=document.createElement('div');summary.className='vote-summary';summary.textContent=total+' / '+rows.length+' réponse'+(total>1?'s':'')+' reçue'+(total>1?'s':'');results.appendChild(summary);
+ const summary=document.createElement('div');summary.className='vote-summary';summary.textContent=total+' vote'+(total>1?'s':'')+' · '+total+' / '+rows.length+' participant'+(rows.length>1?'s':'')+' ont répondu';results.appendChild(summary);
  activePoll.options.forEach((o,i)=>{
   const n=rows.filter(p=>p.answer===o.id).length,pct=total?Math.round(100*n/total):0;
   const wrap=document.createElement('div');wrap.className='result-row';
   const label=document.createElement('span');label.className='result-label';label.textContent=o.label;
   const track=document.createElement('span');track.className='result-track';
   const fill=document.createElement('span');fill.className='result-fill';fill.style.width=pct+'%';fill.style.background=['#df5650','#2877bd','#bd861e','#25865c','#7557b7'][i%5];track.appendChild(fill);
-  const num=document.createElement('span');num.className='result-n';num.textContent=n+' · '+pct+'%';
+  const num=document.createElement('span');num.className='result-n';num.textContent=n+' vote'+(n>1?'s':'')+' · '+pct+'%';
   wrap.append(label,track,num);results.appendChild(wrap);
  });
 }
@@ -629,7 +647,8 @@ function initPresenterNetwork(){
 function startWorkshop(){
  if(workshopStarted)return;
  workshopStarted=true;document.body.classList.add('workshop-started');
- $('joinCard').hidden=true;$('presenterNav').hidden=false;$('mods').hidden=false;$('reset').hidden=false;
+ $('joinCard').hidden=true;$('fundedHero').hidden=false;$('presenterNav').hidden=false;$('mods').hidden=false;
+ $('fundedCount').textContent=N(LAST.n);
  setExpanded('bon');$('voteCard').scrollIntoView({behavior:RM?'auto':'smooth',block:'start'});
 }
 function navigate(step){
