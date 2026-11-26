@@ -162,7 +162,7 @@ body{font-family:var(--font)}
 .result-row{display:grid;grid-template-columns:minmax(75px,.8fr) minmax(60px,1.5fr) 24px;gap:9px;align-items:center;margin:8px 0;font-size:12px}
 .result-label{overflow-wrap:anywhere;color:var(--tx)}
 .result-track{height:9px;border-radius:99px;background:color-mix(in srgb,var(--tx) 8%,transparent);overflow:hidden}
-.result-fill{height:100%;border-radius:99px;width:0;background:var(--ac);transition:width .2s ease}
+.result-fill{display:block;height:100%;min-height:100%;border-radius:99px;width:0;background:var(--ac);transition:width .35s ease;flex:none}
 .result-n{font-variant-numeric:tabular-nums;text-align:right;font-weight:800}
 .presenter-nav{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:12px 16px}
 .presenter-nav-label{min-width:0}
@@ -256,6 +256,56 @@ body.workshop-started .mods{order:3}
 #voteResults .empty-state{margin-top:18px;padding:clamp(20px,3vw,30px);font-size:clamp(14px,1.8vh,17px)}
 @media(max-width:650px){.funded-strip{align-items:flex-start}.funded-number{font-size:clamp(72px,22vw,112px)}.connected-mini{font-size:11px;gap:5px;padding:6px 8px}.result-row{grid-template-columns:minmax(100px,.9fr) minmax(55px,1fr) 68px;gap:8px}.result-track{height:15px}}
 
+/* Affichage présentateur : une seule page, sans défilement */
+#joinStage{grid-template-columns:minmax(0,1fr);width:min(920px,100%);margin:auto}
+#joinStage #joinCard{width:100%}
+.workshop-stage{display:grid;grid-template-rows:auto auto auto minmax(0,1fr);gap:clamp(6px,1vh,11px);width:100%;flex:1;min-height:0;overflow:hidden}
+.workshop-stage .funded-strip{padding:5px 0 9px;margin:0;min-height:0;align-items:center}
+.workshop-stage .funded-main .eyebrow{font-size:12px;margin-bottom:5px}
+.workshop-stage .funded-number{font-size:clamp(60px,10vh,104px);line-height:.86}
+body.workshop-started .workshop-stage .mods{order:0;min-width:0}
+body.workshop-started .workshop-stage .presenter-nav{order:0}
+.workshop-stage .mods.expanded{grid-template-columns:minmax(0,1fr)}
+.workshop-stage .mods.expanded .mod.open{width:100%;margin:0;padding:8px 14px;gap:5px}
+.workshop-stage .mod-head{min-height:38px;padding:3px 7px}
+.workshop-stage .mod.open .seg{grid-template-columns:repeat(auto-fit,minmax(125px,1fr));gap:7px}
+.workshop-stage .mod.open .opt{min-height:47px;padding:5px 8px}
+.workshop-stage .presenter-nav{order:initial;min-height:43px;padding:6px 12px}
+.workshop-stage .presenter-nav-label b{font-size:13px}
+.workshop-stage .presenter-nav-label span{font-size:11px}
+.workshop-stage #voteCard,body.workshop-started .workshop-stage #voteCard{display:flex;flex-direction:column;min-height:0;height:100%;padding:10px 16px;overflow:hidden}
+.workshop-stage #voteCard .collab-head{margin:0 0 5px;flex:none}
+.workshop-stage #voteCard .collab-head h2{font-size:clamp(17px,2.2vh,22px)}
+.workshop-stage #voteCard .collab-head .eyebrow{margin:0 0 3px;font-size:10px}
+.workshop-stage #voteCard .collab-head p:not(.eyebrow){display:none}
+.workshop-stage #voteResults{min-height:0;overflow:hidden}
+.workshop-stage .vote-question{font-size:clamp(13px,1.8vh,17px);line-height:1.3;margin:0 0 6px}
+.workshop-stage .vote-summary{font-size:12px;padding:5px 9px;margin:0 0 5px}
+.workshop-stage .result-row{grid-template-columns:minmax(110px,.8fr) minmax(100px,2fr) minmax(75px,.45fr);gap:10px;margin:6px 0;font-size:clamp(12px,1.6vh,15px)}
+.workshop-stage .result-track{height:17px}
+.workshop-stage .result-n{font-size:clamp(12px,1.6vh,15px)}
+@media(max-height:760px){
+ .scene{padding-top:7px;padding-bottom:7px;gap:7px}
+ .top-in{padding-top:6px;padding-bottom:6px}
+ .workshop-stage{gap:6px}
+ .workshop-stage .funded-strip{padding:2px 0 6px}
+ .workshop-stage .funded-number{font-size:clamp(54px,8vh,82px)}
+ .workshop-stage .mod.open .opt{min-height:40px}
+ .workshop-stage #voteCard{padding:7px 12px}
+ .workshop-stage .result-row{margin:4px 0}
+ .workshop-stage .result-track{height:14px}
+}
+@media(max-width:850px){
+ .workshop-stage{height:auto;min-height:calc(100svh - 95px);overflow:visible;grid-template-rows:auto auto auto minmax(180px,1fr)}
+ .workshop-stage #voteCard{height:auto;min-height:180px}
+}
+@media(max-width:560px){
+ .workshop-stage .funded-strip{gap:8px}
+ .workshop-stage .funded-number{font-size:clamp(56px,16vw,86px)}
+ .workshop-stage .mod.open .seg{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .workshop-stage .result-row{grid-template-columns:minmax(80px,.9fr) minmax(55px,1fr) 64px;gap:7px}
+}
+
 </style>
 </head>
 <body>
@@ -274,7 +324,7 @@ body.workshop-started .mods{order:3}
   <p class="sr-only" id="live" aria-live="polite"></p>
 
   <!-- Salle de connexion et résultats des votes -->
-  <section class="collab" aria-label="Participation en direct">
+  <section class="collab" id="joinStage" aria-label="Salle d’attente">
     <div class="card collab-card join-card" id="joinCard">
       <div class="collab-head"><div><p class="eyebrow">Salle d'attente</p><h2>Rejoindre l'atelier</h2><p>Scannez le QR code avec votre smartphone. Le compteur indique les personnes connectées.</p></div></div>
       <div class="qr-layout">
@@ -286,7 +336,7 @@ body.workshop-started .mods{order:3}
       <p class="launch-hint">Cliquez lorsque toutes les personnes attendues sont connectées. Le QR code sera alors masqué.</p>
       <p class="network-note">À utiliser depuis une adresse HTTPS. PeerJS établit la connexion entre les appareils ; une connexion Internet est nécessaire.</p>
     </div>
-    <div class="card collab-card" id="voteCard">
+    <div class="card collab-card" id="voteCard" hidden>
       <div class="funded-strip" id="fundedHero" hidden>
         <div class="funded-main"><p class="eyebrow">Participants financés</p><div class="funded-number" id="fundedCount">—</div></div>
         <div class="connected-mini" aria-live="polite"><span class="connected-dot"></span><span id="peopleCount">0</span><span>connectés</span></div>
@@ -647,9 +697,13 @@ function initPresenterNetwork(){
 function startWorkshop(){
  if(workshopStarted)return;
  workshopStarted=true;document.body.classList.add('workshop-started');
- $('joinCard').hidden=true;$('fundedHero').hidden=false;$('presenterNav').hidden=false;$('mods').hidden=false;
+ const stage=document.createElement('section');stage.className='workshop-stage';stage.id='workshopStage';
+ $('joinStage').after(stage);
+ stage.append($('fundedHero'),$('mods'),$('presenterNav'),$('voteCard'));
+ $('joinStage').hidden=true;stage.hidden=false;
+ $('fundedHero').hidden=false;$('presenterNav').hidden=false;$('mods').hidden=false;$('voteCard').hidden=false;
  $('fundedCount').textContent=N(LAST.n);
- setExpanded('bon');$('voteCard').scrollIntoView({behavior:RM?'auto':'smooth',block:'start'});
+ setExpanded('bon');
 }
 function navigate(step){
  let i=IL.findIndex(([,key])=>key===openKey);
