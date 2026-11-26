@@ -83,38 +83,6 @@ button:focus-visible{outline:3px solid color-mix(in srgb,var(--ac) 60%,transpare
   border:1px solid color-mix(in srgb,var(--ac) 12%,var(--bd));
   border-radius:var(--r-lg);box-shadow:var(--shadow)}
 
-/* ---- Héros : compteur ---- */
-.hero{display:block}
-.count{position:relative;overflow:hidden;padding:clamp(18px,3vh,36px) clamp(18px,3vw,44px)}
-.count-l{margin:0;font-size:clamp(14px,2vh,20px);font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--mut)}
-.count-l::before{content:"";display:inline-block;width:26px;height:6px;border-radius:99px;
-  background:var(--ac);margin-right:12px;vertical-align:3px}
-.cv-badge{display:inline-block;margin-left:10px;padding:4px 14px;border-radius:99px;background:var(--ac);color:var(--onfg);
-  font-size:.78em;letter-spacing:.04em;vertical-align:2px}
-.mega{margin:0;font-size:clamp(88px,24vh,250px);font-weight:800;line-height:1.02;letter-spacing:-.02em;
-  color:var(--acS);font-variant-numeric:tabular-nums;transform-origin:left center}
-.mega.bump{animation:bump .35s ease}
-@keyframes bump{0%{transform:scale(1)}40%{transform:scale(1.04)}100%{transform:scale(1)}}
-.count-s{margin:.5em 0 0;font-size:clamp(13.5px,1.9vh,19px);color:var(--mut)}
-.count-s b{color:var(--tx);font-variant-numeric:tabular-nums}
-/* filigrane décoratif (aria-hidden) */
-.wm{position:absolute;right:-34px;bottom:-46px;width:clamp(150px,26vh,270px);opacity:.07;
-  color:var(--ac);pointer-events:none}
-.wm svg{width:100%;height:auto;display:block}
-
-/* ---- Question d'animation + bandeau d'impact ---- */
-.talk{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(12px,1.6vh,18px)}
-@media(max-width:1000px){.talk{grid-template-columns:1fr}}
-.ask{padding:clamp(12px,2.2vh,24px) clamp(14px,2vw,26px);display:flex;align-items:center;gap:16px}
-.ask svg{width:clamp(26px,4vh,36px);height:clamp(26px,4vh,36px);flex:none;color:var(--acS);opacity:.85}
-.ask p{margin:0;font-size:clamp(17px,2.5vh,26px);font-weight:600;line-height:1.35;color:var(--acS)}
-.msg{margin:0;display:flex;align-items:center;font-size:clamp(15px,2.3vh,23px);font-weight:700;line-height:1.35;
-  padding:clamp(10px,1.8vh,20px) clamp(14px,2vw,24px);
-  border-radius:var(--r-md);background:var(--ac2);color:var(--acS);
-  border-left:4px solid var(--ac);box-shadow:var(--shadow-s)}
-.msg.pop{animation:pop .3s ease}
-@keyframes pop{0%{transform:scale(.985);opacity:.55}100%{transform:scale(1);opacity:1}}
-
 /* ---- Cartes modalités : vue titres, une seule ouverte à la fois ---- */
 .mods{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(12px,1.6vh,18px)}
 @media(max-width:1250px){.mods{grid-template-columns:repeat(auto-fit,minmax(215px,1fr))}}
@@ -162,9 +130,6 @@ button:focus-visible{outline:3px solid color-mix(in srgb,var(--ac) 60%,transpare
 .chint{margin:0;font-size:clamp(11.5px,1.55vh,14px);color:var(--mut);line-height:1.4;
   padding-left:10px;border-left:3px solid var(--bd2)}
 
-footer{max-width:1760px;margin:0 auto;width:100%;text-align:center;
-  font-size:clamp(11.5px,1.6vh,14px);color:var(--mut);padding:0 clamp(14px,2vw,28px) clamp(8px,1.2vh,14px)}
-
 @media (prefers-reduced-motion:reduce){
   *{transition:none!important;animation:none!important}
 }
@@ -191,11 +156,6 @@ body{font-family:var(--font)}
 .status-dot.ready{background:#26965c;box-shadow:0 0 0 4px rgba(38,150,92,.12)}
 .status-dot.error{background:#c54b42}
 .live-count{background:var(--ac2);color:var(--acS);border-radius:999px;padding:4px 10px;font-size:12px;font-weight:800;white-space:nowrap}
-.people-list{display:grid;gap:7px;max-height:170px;overflow:auto}
-.person-row{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:11px;background:color-mix(in srgb,var(--tx) 3%,transparent);min-width:0}
-.person-avatar{width:30px;height:30px;border-radius:50%;background:var(--ac2);color:var(--acS);display:grid;place-items:center;font-weight:800;font-size:12px;flex:none}
-.person-name{font-size:13px;font-weight:700;min-width:0;overflow-wrap:anywhere;flex:1}
-.person-answer{font-size:12px;color:var(--mut);text-align:right;max-width:48%;overflow-wrap:anywhere}
 .empty-state{color:var(--mut);font-size:13px;padding:14px;border:1px dashed var(--bd);border-radius:11px;text-align:center}
 .vote-results{border-top:1px solid var(--bd2);margin-top:15px;padding-top:13px}
 .vote-results h3{font-size:13px;margin:0 0 9px}
@@ -240,8 +200,41 @@ body{font-family:var(--font)}
 .participant-mode .top,.participant-mode .scene{display:none!important}
 .participant-mode #participantApp{display:grid}
 @media(max-width:850px){.collab{grid-template-columns:1fr}}
-@media(max-width:560px){.qr-layout{align-items:flex-start;gap:12px}#qr{width:122px;height:122px}.presenter-nav{align-items:flex-start;flex-direction:column}.nav-actions{width:100%}.nav-btn{flex:1}.people-list{max-height:145px}.result-row{grid-template-columns:minmax(65px,.9fr) minmax(45px,1fr) 20px}}
+@media(max-width:560px){.qr-layout{align-items:flex-start;gap:12px}#qr{width:122px;height:122px}.presenter-nav{align-items:flex-start;flex-direction:column}.nav-actions{width:100%}.nav-btn{flex:1}.result-row{grid-template-columns:minmax(65px,.9fr) minmax(45px,1fr) 20px}}
 @media(prefers-reduced-motion:reduce){.answer-btn,.result-fill{transition:none!important}}
+
+/* Salle d'attente puis atelier */
+.collab{order:-1;grid-template-columns:minmax(300px,.9fr) minmax(0,1.4fr);align-items:stretch}
+.collab-card{padding:clamp(18px,2.2vw,28px)}
+#joinCard .collab-head{margin-bottom:18px}
+.launch-btn{width:100%;min-height:52px;margin-top:18px;border:0;border-radius:13px;background:var(--ac);color:#fff;font:inherit;font-size:16px;font-weight:850;cursor:pointer;box-shadow:0 7px 18px color-mix(in srgb,var(--ac) 24%,transparent);transition:transform .15s ease,filter .15s ease}
+.launch-btn:hover:not(:disabled){transform:translateY(-1px);filter:brightness(1.06)}
+.launch-btn:disabled{opacity:.48;cursor:not-allowed;box-shadow:none}
+.launch-hint{margin:9px 0 0;color:var(--mut);font-size:12px;line-height:1.4}
+#voteCard{display:flex;flex-direction:column;min-height:310px}
+#voteCard .collab-head{align-items:center;margin-bottom:18px}
+#voteCard .collab-head h2{font-size:clamp(22px,3vh,30px);letter-spacing:-.025em}
+#peopleCount{min-width:48px;text-align:center;padding:8px 13px;font-size:16px;background:var(--ac);color:white}
+.vote-results{border:0;margin:0;padding:0;flex:1}
+.vote-results h3{font-size:clamp(20px,2.7vh,27px);margin:0 0 8px;letter-spacing:-.02em}
+.vote-question{font-size:clamp(15px,2vh,19px);line-height:1.4;color:var(--mut);margin:0 0 20px;max-width:1050px}
+.vote-summary{display:inline-flex;align-items:center;gap:8px;margin:0 0 12px;padding:7px 12px;border-radius:999px;background:var(--ac2);color:var(--acS);font-size:13px;font-weight:850}
+.result-row{grid-template-columns:minmax(120px,.8fr) minmax(100px,2fr) minmax(68px,.3fr);gap:14px;margin:17px 0;font-size:clamp(14px,1.8vh,17px)}
+.result-label{font-weight:750;line-height:1.25}
+.result-track{height:17px;background:color-mix(in srgb,var(--tx) 9%,transparent)}
+.result-fill{min-width:0}
+.result-n{font-size:clamp(15px,2vh,18px);white-space:nowrap}
+#voteResults .empty-state{margin-top:12px;padding:24px;font-size:15px}
+.presenter-nav{order:2}
+..mods{order:3}
+body:not(.workshop-started) #presenterNav,body:not(.workshop-started) #mods,body:not(.workshop-started) #reset{display:none!important}
+body.workshop-started .collab{grid-template-columns:1fr}
+body.workshop-started #joinCard{display:none!important}
+body.workshop-started #voteCard{width:100%;min-height:360px;padding:clamp(22px,3vw,38px)}
+body.workshop-started .presenter-nav{order:2}
+body.workshop-started .body.workshop-started .mods{order:3}
+@media(max-width:850px){.collab{grid-template-columns:1fr}}
+@media(max-width:560px){.result-row{grid-template-columns:minmax(90px,.9fr) minmax(50px,1fr) 62px;gap:8px}.result-track{height:13px}#voteCard{min-height:280px}}
 
 </style>
 </head>
@@ -261,40 +254,31 @@ body{font-family:var(--font)}
 <main class="scene">
   <p class="sr-only" id="live" aria-live="polite"></p>
 
-  <!-- Héros : participants financés -->
-  <section class="hero" aria-label="Résultat principal">
-    <div class="card count">
-      <p class="count-l">Participants financés<span class="cv-badge">Chèques Verts</span></p>
-      <p class="mega"><span id="cN" aria-hidden="true">…</span></p>
-      <p class="count-s">Enveloppe MMPT : <b id="finH"></b> (montant fixe) · mobilisation <b id="covPct"></b> · reliquat non mobilisé <b id="kRel"></b></p>
-      <div class="wm" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10z"/><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/></svg></div>
-    </div>
-  </section>
-
-
+  <!-- Salle de connexion et résultats des votes -->
   <section class="collab" aria-label="Participation en direct">
-    <div class="card collab-card">
-      <div class="collab-head"><div><p class="eyebrow">Participation en direct</p><h2>Scannez pour rejoindre l'atelier</h2><p>Le QR code ouvre directement la vue smartphone.</p></div></div>
+    <div class="card collab-card join-card" id="joinCard">
+      <div class="collab-head"><div><p class="eyebrow">Salle d'attente</p><h2>Rejoindre l'atelier</h2><p>Scannez le QR code avec votre smartphone. Le compteur indique les personnes connectées.</p></div></div>
       <div class="qr-layout">
         <div id="qr" aria-label="QR code de connexion"><span style="font-size:12px;color:#667">Connexion…</span></div>
         <div class="qr-copy"><strong id="sessionId">Initialisation de la session</strong><p id="sessionHint">Le code apparaîtra dès que la connexion sera prête.</p><button class="copy-btn" id="copyJoin" type="button" disabled>Copier le lien</button></div>
       </div>
       <div class="session-line"><span class="status-dot" id="networkDot"></span><span id="networkStatus" aria-live="polite">Connexion au service de signalisation…</span></div>
+      <button class="launch-btn" id="launchWorkshop" type="button" disabled>Lancer l'atelier</button>
+      <p class="launch-hint">Cliquez lorsque toutes les personnes attendues sont connectées. Le QR code sera alors masqué.</p>
       <p class="network-note">À utiliser depuis une adresse HTTPS. PeerJS établit la connexion entre les appareils ; une connexion Internet est nécessaire.</p>
     </div>
-    <div class="card collab-card">
-      <div class="collab-head"><div><p class="eyebrow">Salle de l'atelier</p><h2>Participants connectés</h2><p>Les réponses et les pseudos apparaissent ici.</p></div><span class="live-count" id="peopleCount">0 participant</span></div>
-      <div class="people-list" id="peopleList"><div class="empty-state">En attente des premiers participants…</div></div>
-      <div class="vote-results" id="voteResults"><h3>Résultats du vote</h3><div class="empty-state">Ouvrez une modalité pour lancer une question.</div></div>
+    <div class="card collab-card" id="voteCard">
+      <div class="collab-head"><div><p class="eyebrow">Participation en direct</p><h2>Participants connectés</h2><p>Les résultats du vote s'afficheront ici en direct.</p></div><span class="live-count" id="peopleCount">0</span></div>
+      <div class="vote-results" id="voteResults"><h3>Résultats des votes</h3><div class="empty-state">En attente du lancement de l'atelier.</div></div>
     </div>
   </section>
-  <section class="card presenter-nav" aria-label="Navigation présentateur">
+<section class="card presenter-nav" id="presenterNav" aria-label="Navigation présentateur" hidden>
     <div class="presenter-nav-label"><b>Navigation de l'atelier</b><span id="navLabel">Choisissez une modalité ou utilisez les flèches pour avancer.</span></div>
     <div class="nav-actions"><button class="nav-btn" id="prevStep" type="button">← Précédent</button><button class="nav-btn primary" id="nextStep" type="button">Suivant →</button></div>
   </section>
 
   <!-- Les modalités : vue titres, une carte ouverte à la fois -->
-  <section class="mods" id="mods" aria-label="Modalités des Chèques Verts">
+  <section class="mods" id="mods" aria-label="Modalités des Chèques Verts" hidden>
     <article class="card mod" id="m-bon">
       <button class="mod-head" id="h-bon" aria-expanded="false" aria-controls="b-bon" type="button">
         <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10z"/><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/></svg></span>
@@ -350,15 +334,6 @@ body{font-family:var(--font)}
   </section>
 
   <!-- Question d'animation + bandeau d'impact -->
-  <section class="talk">
-    <div class="card ask">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-8.5 8.5c-1.6 0-3.1-.4-4.5-1.2L3 20l1.2-5A8.5 8.5 0 1 1 21 11.5z"/></svg>
-      <p id="quest">Un point de départ : pourquoi ce nombre de participants ? Qu'est-ce qui pèse le plus dans le calcul ?</p>
-    </div>
-    <p class="msg" id="msg" role="status">Choisissez une modalité à ouvrir : le compteur réagit à chaque choix.</p>
-  </section>
-
-  <footer><b>Répartition fixe (non modifiable)</b> : 56 ateliers · 22 400 € (VRAC Seine Ouest 6 800 €, Nahda 6 000 €, Mon épicerie 4 800 €, Dir El Kheir 4 800 €) · Achats de denrées 35 000 € (Mon épicerie 27 000 €, Dir El Kheir 8 000 €) — Financement MMPT : 136 670 €, aucun reste à charge pour le CCAS.</footer>
 </main>
 
 <div id="participantApp">
@@ -383,9 +358,6 @@ body{font-family:var(--font)}
 (function(){
 'use strict';
 const $=id=>document.getElementById(id),
- E=v=>Math.round(v).toLocaleString('fr-FR')+' €',
- N=v=>Math.round(v).toLocaleString('fr-FR'),
- P=v=>(v*100).toFixed(1).replace('.',',')+' %',
  D=x=>x.toFixed(2).replace('.',',').replace(',00','')+' €';
  const joinId=new URLSearchParams(location.search).get('join');
  if(joinId){document.body.classList.add('participant-mode');initParticipant(joinId);return;}
@@ -444,20 +416,8 @@ function model(){
  const fin=A*cv,rac=Math.max(0,p.q.cost-fin),unit=p.q.c;
  return{cv,a,d,fin,cost:p.q.cost,rac,unit,asa,asd,tot:cv+a+d,fa:A*a,fd:A*d,unused:Math.max(0,T-p.total),assocCost:associationCosts(p)};
 }
-/* ================= AFFICHAGE ATELIER (réécrit, n'affecte pas le calcul) ================= */
+/* ================= AFFICHAGE ATELIER ================= */
 const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
-const NV=new Map();
-function anim(el,val,fmt){
- if(!el)return;
- const from=NV.has(el)?NV.get(el):0;NV.set(el,val);
- if(RM||from===val){el.textContent=fmt(val);return}
- if(el._raf)cancelAnimationFrame(el._raf);
- const t0=performance.now(),DUR=420;
- const step=t=>{const p=Math.min(1,(t-t0)/DUR),e=1-Math.pow(1-p,3);
-  el.textContent=fmt(from+(val-from)*e);
-  if(p<1)el._raf=requestAnimationFrame(step)};
- el._raf=requestAnimationFrame(step);
-}
 /* Libellés et textes d'animation (affichage uniquement) */
 const META={
  bon:{q:'Le bonus bio, c\'est 16 % de budget en plus sur les chèques. À quoi sert-il concrètement ? Pour qui serait-il décisif ? Et qui perd quelque chose si on le supprime ?',
@@ -504,33 +464,20 @@ function setExpanded(key){
   head.setAttribute('aria-expanded',on?'true':'false');
  });
  $('mods').classList.toggle('expanded',!!key);
-  if(key){
-   $('quest').textContent=META[key].q;
-  setMsg(MODT[key]+' : testez une option, le compteur réagit tout de suite.');
-  }else{
-   $('quest').textContent=INTRO_Q;
- }
+  if(key)setMsg(MODT[key]+' : le vote est ouvert.');
   $('navLabel').textContent=key?('Question active : '+MODT[key]):'Choisissez une modalité ou utilisez les flèches pour avancer.';
   publishPoll(key);
 }
-IL.forEach(([,k])=>{$('h-'+k).onclick=()=>setExpanded(openKey===k?null:k)});
+IL.forEach(([,k])=>{$('h-'+k).onclick=()=>setExpanded(k)});
 if(document.addEventListener)document.addEventListener('keydown',e=>{if(e.key==='Escape'&&openKey)setExpanded(null)});
 /* Effets visuels discrets */
-function pop(el){if(RM||!el)return;el.classList.remove('pop');void el.offsetWidth;el.classList.add('pop')}
-function popClass(el,cls){if(RM||!el)return;el.classList.remove(cls);void el.offsetWidth;el.classList.add(cls)}
 function setMsg(text){
- $('msg').textContent=text;pop($('msg'));
- const q=LAST;
- $('live').textContent=N(q.n)+' participants financés. '+text;
+ $('live').textContent=text;
 }
 /* Moteur d'affichage */
 let LAST=null;
 function run(){
  const q=cvc(S);S.n=q.n;LAST=q;
- const at=FIX.atT,de=FIX.deT,tot=q.cost+at+de,rel=Math.max(0,C.fin-tot),cov=Math.min(1,tot/C.fin);
- // Compteur héros
- anim($('cN'),q.n,N);
- $('covPct').textContent=P(cov);$('kRel').textContent=E(rel);
  // Chaque option : effet sur le nombre de participants (calcul identique à l'outil d'origine)
  IL.forEach(([,key])=>{
   pills[key].forEach(p=>{
@@ -562,24 +509,20 @@ function choose(key,o){
  else if(delta<0)t=META[key].act(o)+' : '+Math.abs(delta)+' participant'+(Math.abs(delta)>1?'s':'')+' financé'+(Math.abs(delta)>1?'s':'')+' de moins.';
  else t=META[key].act(o)+' : le nombre de participants ne change pas.';
  setMsg(t);
- $('quest').textContent=META[key].q;
- popClass($('cN').parentNode,'bump');
 }
 /* Boutons globaux */
 $('reset').onclick=()=>{
  S.bon=.5;S.dur=6;S.par=0;S.mon=0;S.pla=Infinity;
  run();
  setExpanded(null);
- setMsg('Réglages de départ rétablis : '+N(LAST.n)+' participants financés. L\'enveloppe, elle, ne bouge pas.');
+ setMsg('Réglages de départ rétablis.');
 };
 const TH=['','light','dark'],TN=['Auto','Clair','Sombre'];let ti=0;
 $('theme').onclick=()=>{ti=(ti+1)%3;document.documentElement.setAttribute('data-theme',TH[ti]);$('theme').textContent=TN[ti]};
 /* Démarrage */
 buildSegs();
-$('finH').textContent=E(C.fin);
-$('phint').textContent='Calibré sur la première expérimentation (121 comptes, 339 personnes) : montant mensuel moyen alloué de 126 € par compte, de 50 € à 350 €.';
 run();
-setMsg('Réglages de départ : '+N(LAST.n)+' participants financés. Ouvrez une modalité ci-dessus pour tester d\'autres choix.');
+setMsg('Salle prête. Ouvrez une modalité pour lancer un vote.');
 
 function initParticipant(hostId){
  const form=$('participantForm'),nameField=$('participantName'),join=$('participantJoin'),vote=$('participantVote'),status=$('participantStatus'),feedback=$('participantFeedback'),answers=$('participantAnswers');
@@ -606,7 +549,7 @@ function initParticipant(hostId){
   try{peer=new Peer();}catch(err){btn.disabled=false;showStatus('Impossible de démarrer la connexion. Rechargez la page.');return;}
   peer.on('open',()=>{
    conn=peer.connect(hostId,{reliable:true,serialization:'json'});
-   conn.on('open',()=>conn.send({type:'join',name}));
+   conn.on('open',()=>conn.send({type:'join'}));
    conn.on('data',msg=>{
     if(!msg||typeof msg!=='object')return;
     if(msg.type==='welcome'){
@@ -621,7 +564,7 @@ function initParticipant(hostId){
  };
 }
 
-let hostPeer=null,activePoll=null,pollSerial=0;
+let hostPeer=null,activePoll=null,pollSerial=0,workshopStarted=false;
 const remoteParticipants=new Map();
 function sendTo(conn,data){try{if(conn&&conn.open)conn.send(data);}catch(e){}}
 function broadcastPoll(){remoteParticipants.forEach(p=>sendTo(p.conn,{type:'poll',poll:activePoll}));}
@@ -632,36 +575,31 @@ function publishPoll(key){
  remoteParticipants.forEach(p=>p.answer=null);broadcastPoll();renderParticipants();
 }
 function renderParticipants(){
- const list=$('peopleList'),count=$('peopleCount'),results=$('voteResults');
- const rows=Array.from(remoteParticipants.values());count.textContent=rows.length+' participant'+(rows.length>1?'s':'');list.innerHTML='';
- if(!rows.length){const empty=document.createElement('div');empty.className='empty-state';empty.textContent='En attente des premiers participants…';list.appendChild(empty);}
- rows.forEach(p=>{
-  const row=document.createElement('div');row.className='person-row';
-  const avatar=document.createElement('span');avatar.className='person-avatar';avatar.textContent=(p.name||'?').slice(0,1).toUpperCase();
-  const name=document.createElement('span');name.className='person-name';name.textContent=p.name;
-  const answer=document.createElement('span');answer.className='person-answer';
-  const choice=activePoll&&p.answer!==null?activePoll.options.find(o=>o.id===p.answer):null;answer.textContent=choice?choice.label:(activePoll?'En attente':'Connecté');
-  row.append(avatar,name,answer);list.appendChild(row);
- });
- results.innerHTML='';const h=document.createElement('h3');h.textContent=activePoll?'Votes en direct · '+activePoll.options.length+' choix':'Résultats du vote';results.appendChild(h);
- if(!activePoll){const empty=document.createElement('div');empty.className='empty-state';empty.textContent='Ouvrez une modalité pour lancer une question.';results.appendChild(empty);return;}
+ const count=$('peopleCount'),results=$('voteResults');
+ const rows=Array.from(remoteParticipants.values());
+ count.textContent=String(rows.length);
+ results.innerHTML='';
+ const h=document.createElement('h3');h.textContent='Résultats des votes';results.appendChild(h);
+ if(!activePoll){const empty=document.createElement('div');empty.className='empty-state';empty.textContent=workshopStarted?'Choisissez une modalité pour ouvrir le prochain vote.':'En attente du lancement de l’atelier.';results.appendChild(empty);return;}
+ const question=document.createElement('p');question.className='vote-question';question.textContent=activePoll.question;results.appendChild(question);
  const total=rows.filter(p=>p.answer!==null).length;
+ const summary=document.createElement('div');summary.className='vote-summary';summary.textContent=total+' / '+rows.length+' réponse'+(total>1?'s':'')+' reçue'+(total>1?'s':'');results.appendChild(summary);
  activePoll.options.forEach((o,i)=>{
-  const n=rows.filter(p=>p.answer===o.id).length,wrap=document.createElement('div');wrap.className='result-row';
+  const n=rows.filter(p=>p.answer===o.id).length,pct=total?Math.round(100*n/total):0;
+  const wrap=document.createElement('div');wrap.className='result-row';
   const label=document.createElement('span');label.className='result-label';label.textContent=o.label;
-  const track=document.createElement('span');track.className='result-track';const fill=document.createElement('span');fill.className='result-fill';fill.style.width=(rows.length?100*n/rows.length:0)+'%';fill.style.background=['#df5650','#2877bd','#bd861e','#25865c','#7557b7'][i%5];track.appendChild(fill);
-  const num=document.createElement('span');num.className='result-n';num.textContent=String(n);
+  const track=document.createElement('span');track.className='result-track';
+  const fill=document.createElement('span');fill.className='result-fill';fill.style.width=pct+'%';fill.style.background=['#df5650','#2877bd','#bd861e','#25865c','#7557b7'][i%5];track.appendChild(fill);
+  const num=document.createElement('span');num.className='result-n';num.textContent=n+' · '+pct+'%';
   wrap.append(label,track,num);results.appendChild(wrap);
  });
- const foot=document.createElement('p');foot.className='network-note';foot.textContent=total+' / '+rows.length+' réponse'+(total>1?'s':'')+' reçue'+(total>1?'s':'');results.appendChild(foot);
 }
 function handleConnection(conn){
  conn.on('data',msg=>{
   if(!msg||typeof msg!=='object')return;
   if(msg.type==='join'){
-   const name=String(msg.name||'Participant').replace(/[<>]/g,'').trim().slice(0,24)||'Participant';
-   remoteParticipants.set(conn.peer,{name,conn,answer:null});
-   sendTo(conn,{type:'welcome',name,poll:activePoll});renderParticipants();
+   remoteParticipants.set(conn.peer,{conn,answer:null});
+   sendTo(conn,{type:'welcome',poll:activePoll});renderParticipants();
   }else if(msg.type==='answer'){
    const p=remoteParticipants.get(conn.peer);
    if(!p||!activePoll||msg.pollId!==activePoll.id||!activePoll.options.some(o=>o.id===String(msg.choice)))return;
@@ -672,7 +610,7 @@ function handleConnection(conn){
  conn.on('error',()=>{remoteParticipants.delete(conn.peer);renderParticipants();});
 }
 function initPresenterNetwork(){
- const dot=$('networkDot'),status=$('networkStatus'),qr=$('qr'),copy=$('copyJoin');
+ const dot=$('networkDot'),status=$('networkStatus'),qr=$('qr'),copy=$('copyJoin'),launch=$('launchWorkshop');
  const secure=location.protocol==='https:'||location.hostname==='localhost'||location.hostname==='127.0.0.1';
  if(!secure){dot.classList.add('error');status.textContent='Ouvrez ce fichier depuis une adresse HTTPS pour activer la participation.';$('sessionId').textContent='Hébergement HTTPS requis';$('sessionHint').textContent='Le QR code sera généré automatiquement une fois le fichier publié en HTTPS.';return;}
  if(!window.Peer||!window.QRCode){dot.classList.add('error');status.textContent='Une bibliothèque CDN ne s’est pas chargée. Vérifiez votre connexion.';return;}
@@ -682,18 +620,25 @@ function initPresenterNetwork(){
   qr.innerHTML='';new QRCode(qr,{text:url.href,width:132,height:132,colorDark:'#17251d',colorLight:'#ffffff',correctLevel:QRCode.CorrectLevel.M});
   $('sessionId').textContent='Session '+id.slice(0,12);$('sessionHint').textContent='Scannez ce code avec l’appareil photo du smartphone.';
   copy.disabled=false;copy.onclick=()=>{if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(url.href).then(()=>{copy.textContent='Lien copié ✓';setTimeout(()=>copy.textContent='Copier le lien',1800);}).catch(()=>{copy.textContent='Copie indisponible';});}else{copy.textContent='Copie indisponible';}};
-  dot.classList.add('ready');status.textContent='Salle prête · en attente des participants';
+  dot.classList.add('ready');status.textContent='Salle prête · en attente des participants';launch.disabled=false;
  });
  hostPeer.on('connection',handleConnection);
  hostPeer.on('error',err=>{dot.classList.add('error');status.textContent=err&&err.type==='unavailable-id'?'Identifiant de session déjà utilisé. Rechargez la page.':'Service de connexion indisponible. Vérifiez le réseau.';});
  hostPeer.on('disconnected',()=>{dot.classList.remove('ready');status.textContent='Connexion de signalisation interrompue.';});
 }
+function startWorkshop(){
+ if(workshopStarted)return;
+ workshopStarted=true;document.body.classList.add('workshop-started');
+ $('joinCard').hidden=true;$('presenterNav').hidden=false;$('mods').hidden=false;$('reset').hidden=false;
+ setExpanded('bon');$('voteCard').scrollIntoView({behavior:RM?'auto':'smooth',block:'start'});
+}
 function navigate(step){
  let i=IL.findIndex(([,key])=>key===openKey);
  i=i<0?(step>0?0:IL.length-1):(i+step+IL.length)%IL.length;
- const key=IL[i][1];setExpanded(key);$('m-'+key).scrollIntoView({behavior:RM?'auto':'smooth',block:'center'});
+ const key=IL[i][1];setExpanded(key);$('voteCard').scrollIntoView({behavior:RM?'auto':'smooth',block:'start'});
 }
 initPresenterNetwork();
+$('launchWorkshop').onclick=startWorkshop;
 $('prevStep').onclick=()=>navigate(-1);
 $('nextStep').onclick=()=>navigate(1);
 })();
